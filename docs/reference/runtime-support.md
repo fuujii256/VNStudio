@@ -2,7 +2,7 @@
 
 # ランタイム対応表
 
-VNStudio 0.93.8-beta 時点の、ランタイムごとのコマンド対応状況です。△ の内容は、各コマンドのページの「対応ランタイム」欄に書いてあります。
+VNStudio 0.93.9-beta 時点の、ランタイムごとのコマンド対応状況です。△ の内容は、各コマンドのページの「対応ランタイム」欄に書いてあります。
 
 !!! warning "Windows (Unity) 以外のランタイムは α 版です"
     XZ80・MSX・PSP・X68000 のランタイムは α 版で、一部の機能が未実装です (下の表の × と —)。今後のバージョンで順次対応します。
@@ -28,7 +28,7 @@ VNStudio 0.93.8-beta 時点の、ランタイムごとのコマンド対応状�
 |---|:-:|:-:|:-:|:-:|:-:|
 | [bg / bg0](commands/background.md#bg) | ○ | ○ | ○ | ○ | ○ |
 | [bg1〜bg3](commands/background.md#bg1) | ○ | △ | △ | △ | △ |
-| [bg_scroll](commands/background.md#bg-scroll) | ○ | × | ○ | ○ | ○ |
+| [bg_scroll](commands/background.md#bg-scroll) | ○ | ○ | ○ | ○ | ○ |
 
 ## キャラクター
 
@@ -64,7 +64,7 @@ VNStudio 0.93.8-beta 時点の、ランタイムごとのコマンド対応状�
 | [jump / goto](commands/flow.md#jump) | ○ | ○ | ○ | ○ | ○ |
 | [call / return](commands/flow.md#call) | ○ | ○ | ○ | ○ | ○ |
 | [int / set / add](commands/flow.md#int) | ○ | △ | △ | △ | △ |
-| [global](commands/flow.md#global) | ○ | × | × | × | ○ |
+| [global](commands/flow.md#global) | ○ | △ | × | × | ○ |
 | [if](commands/flow.md#if) | ○ | ○ | ○ | ○ | ○ |
 | [switch / case / default](commands/flow.md#switch) | ○ | ○ | ○ | ○ | ○ |
 
@@ -80,13 +80,13 @@ VNStudio 0.93.8-beta 時点の、ランタイムごとのコマンド対応状�
 | コマンド | Windows (Unity) | XZ80 | MSX (V9990 / V9968) | PSP | X68000 |
 |---|:-:|:-:|:-:|:-:|:-:|
 | [save / load](commands/system.md#save) | ○ | × | ○ | × | ○ |
-| [savegrid / loadgrid](commands/system.md#savegrid) | ○ | × | ○ | ○ | ○ |
-| [settingsmenu](commands/system.md#settingsmenu) | ○ | × | ○ | ○ | ○ |
-| [menu exit](commands/system.md#menu-exit) | ○ | △ | ○ | ○ | ○ |
+| [savegrid / loadgrid](commands/system.md#savegrid) | ○ | △ | ○ | ○ | ○ |
+| [settingsmenu](commands/system.md#settingsmenu) | ○ | △ | ○ | ○ | ○ |
+| [menu exit](commands/system.md#menu-exit) | ○ | ○ | ○ | ○ | ○ |
 | [debugconsole](commands/system.md#debugconsole) | ○ | × | × | × | × |
-| [menu lock](commands/system.md#menu-lock) | ○ | × | × | × | ○ |
+| [menu lock](commands/system.md#menu-lock) | ○ | ○ | × | × | ○ |
 | [cg0〜cg255](commands/system.md#cg-num) | ○ | ○ | ○ | ○ | ○ |
-| [cg persist](commands/system.md#cg-persist) | ○ | × | × | × | ○ |
+| [cg persist](commands/system.md#cg-persist) | ○ | ○ | × | × | ○ |
 | [call cgmode / cggrid](commands/system.md#call-cgmode) | ○ | ○ | ○ | ○ | ○ |
 | [call savemode / call loadmode](commands/system.md#call-savemode) | ○ | × | × | × | × |
 | [setactive](commands/system.md#setactive) | ○ | ○ | ○ | ○ | ○ |
@@ -106,7 +106,7 @@ VNStudio 0.93.8-beta 時点の、ランタイムごとのコマンド対応状�
 | [config textwindow](commands/config.md#config-textwindow-image) | ○ | ○ | ○ | ○ | ○ |
 | [config textwindow mode](commands/config.md#config-textwindow-mode) | ○ | × | × | × | × |
 | [config choicewindow](commands/config.md#config-choicewindow) | ○ | ○ | ○ | ○ | ○ |
-| [config menuwindow](commands/config.md#config-menuwindow) | ○ | × | ○ | ○ | ○ |
+| [config menuwindow](commands/config.md#config-menuwindow) | ○ | △ | ○ | ○ | ○ |
 | [config uisound](commands/config.md#config-uisound) | ○ | ○ | △ | ○ | ○ |
 | [config automode](commands/config.md#config-automode) | ○ | ○ | ○ | ○ | ○ |
 | [config volume](commands/config.md#config-volume) | ○ | × | × | × | △ |
