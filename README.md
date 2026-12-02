@@ -22,8 +22,7 @@ VNStudio の実行ファイルにはコード署名をしていないため、�
 | ランタイム | 入手方法 |
 |---|---|
 | Windows (Unity) | 基本セットに同梱 |
-| PSP / X68000 / MSX (V9990) (**α版**) | エディタで初めて選んだときに自動でダウンロード ([準備の手順](https://fuujii256.github.io/VNStudio/getting-started/runtimes/)) |
-| XZ80 (**α版**) | 準備中 |
+| PSP / X68000 / MSX (V9990 / V9968) / XZ80 (**α版**) | エディタで初めて選んだときに自動でダウンロード ([準備の手順](https://fuujii256.github.io/VNStudio/getting-started/runtimes/))。XZ80 は 0.93.9-beta 以降のエディタで使えます |
 
 Windows (Unity) 以外のランタイムは α 版で、一部の機能が未実装です。
 
