@@ -1,13 +1,13 @@
 {
     "schema":  1,
     "channel":  "stable",
-    "generatedAt":  "2026-11-25T12:58:05Z",
+    "generatedAt":  "2026-12-02T02:31:06Z",
     "components":  {
                        "core":  {
-                                    "version":  "0.93.8-beta",
-                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.93.8-beta/VNStudio-core-0.93.8-beta-win-x64.zip",
-                                    "sha256":  "a6b916bde8852bb5df5bc59a45c46bfcf8ef32f5e31abe77c888898650e3a6f5",
-                                    "size":  80917252,
+                                    "version":  "0.93.9-beta",
+                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.93.9-beta/VNStudio-core-0.93.9-beta-win-x64.zip",
+                                    "sha256":  "52065a2b18c74db3675ecd035f5d549584074b743efcb072d6c04bd625e0ee8d",
+                                    "size":  80918751,
                                     "title":  "VNStudio エディタ本体",
                                     "license":  "VNStudio EULA"
                                 },
@@ -96,6 +96,18 @@
                                                                    "ext.rb-cli"
                                                                ]
                                           },
+                       "runtime.xz80":  {
+                                            "version":  "0.93.9-beta",
+                                            "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-xz80-v0.93.9-beta/VNStudio-runtime-xz80-0.93.9-beta-win-x64.zip",
+                                            "sha256":  "8e28f9cc75e6746f8c289b277f8f70dfe050024a28df0efbb33d5e5a60e0012a",
+                                            "size":  1663254,
+                                            "title":  "XZ80 ランタイム (α版)",
+                                            "license":  "VNStudio EULA",
+                                            "notes":  "XZ80 ランタイムの初公開 (α版) です。エミュレータ xz80core.exe を含み、ほかに用意するものはありません。「パブリックフォルダを開く」で、そのまま配れる play フォルダ (play.bat・ライセンス表記付き) を作れます。エディタ 0.93.9-beta 以降が必要です。",
+                                            "requires":  {
+                                                             "core":  "\u003e=0.93.9-beta"
+                                                         }
+                                        },
                        "tools.bundle":  {
                                             "version":  "0.93.7-beta",
                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/tools-bundle-v0.93.7-beta/VNStudio-tools-bundle-0.93.7-beta-win-x64.zip",
