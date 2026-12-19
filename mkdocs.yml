@@ -59,6 +59,7 @@ nav:
       - インストール: getting-started/install.md
       - SmartScreen の警告が出たとき: getting-started/smartscreen.md
       - ほかのランタイムを使う: getting-started/runtimes.md
+      - 素材集 (Plug-in) を使う: getting-started/plugins.md
       - 作品を配布する: getting-started/distribute.md
       - はじめてのスクリプト: getting-started/first-project.md
   - コマンドリファレンス:

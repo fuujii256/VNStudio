@@ -110,6 +110,11 @@ V9968 は、HRa! 氏の V9968 カートリッジ (VRAM 4MB) と blueMSX+ 向け�
 
 - `config MSX char_sprite on` を書いた行で、作品の全背景・全立ち絵・選択肢画像・メニュー背景を 4MB VRAM へまとめて転送します。以後の `bg` / `show` はほぼ一瞬で切り替わります。転送中は次の行へ進まないので、前の行にローディング用の画像を表示しておきます (BGM は鳴り続けます)。詳しくは [`config MSX char_sprite`](../reference/commands/config.md#config-msx-char-sprite) を参照してください。
 - この機能には MSX ランタイム **0.93.7-beta**・共通ツール **0.93.7-beta** と、**エディタ 0.93.8-beta 以降**が必要です（エディタで V9968 を選べるのは 0.93.8-beta 以降です）。
+- 0.94.0-beta から、`menu lock`・`config volume`・`cg persist`・`config char_text size` も使えます。`cg persist` は、セーブに対応した 8M ROM (ASCII16-X) だけで使えます。
+
+    !!! warning "0.94.0-beta のエディタで V9968 を使うとき"
+        MSX ランタイムと共通ツールも **0.94.0-beta** に更新してください。共通ツールが古いままだと、V9968 のビルドに失敗します。エディタの「コンポーネント」から更新できます。
+
 - 既知の制限 (α版):
     - 起動には **blueMSX+** が必要です (旧 openMSX-V9968 フォークでは現行レジスタ仕様が動きません)。
     - 実機 V9968 の R#18 (SET ADJUST) による画面シェイクは未検証です (blueMSX+ では動作確認済み)。
@@ -128,7 +133,7 @@ V9968 は、HRa! 氏の V9968 カートリッジ (VRAM 4MB) と blueMSX+ 向け�
     - turboR向けVOICEの先読みと、DOS2/SDプレビューのopenMSX起動に対応しています。
     - 映像方式は V9990 (GFX9000)・V9968・内蔵 VDP (V9938/V9958) に対応しています。エディタの MSX の映像設定で選びます。
     - MSX では、録音した BGM (`bgm`) は再生できず、読み飛ばされます。MSX で曲を鳴らすには [`fm`](../reference/commands/audio.md#fm-play) コマンドで MML を再生してください。
-    - MSX では、台詞の中の `\n` (改行) に対応していません。そのまま文字として表示されます (長い台詞は自動で折り返されます)。
+    - 台詞の中の `\n` は改行になります (エディタ 0.93.9-beta 以降)。
     - 各コマンドの対応状況は [ランタイム対応表](../reference/runtime-support.md) を参照してください。
 
 ## WebGL (ブラウザ) { #webgl }
