@@ -1,15 +1,16 @@
 {
     "schema":  1,
     "channel":  "stable",
-    "generatedAt":  "2026-12-02T02:31:06Z",
+    "generatedAt":  "2026-12-19T06:38:50Z",
     "components":  {
                        "core":  {
-                                    "version":  "0.93.9-beta",
-                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.93.9-beta/VNStudio-core-0.93.9-beta-win-x64.zip",
-                                    "sha256":  "52065a2b18c74db3675ecd035f5d549584074b743efcb072d6c04bd625e0ee8d",
-                                    "size":  80918751,
+                                    "version":  "0.94.0-beta",
+                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.94.0-beta/VNStudio-core-0.94.0-beta-win-x64.zip",
+                                    "sha256":  "841880487b4a2875d5d5b7704b82db6e5aa86688599e6b7f30dbf1cee84b3e08",
+                                    "size":  80963229,
                                     "title":  "VNStudio エディタ本体",
-                                    "license":  "VNStudio EULA"
+                                    "license":  "VNStudio EULA",
+                                    "notes":  "素材集 (Plug-in) の管理と、配布前の素材検査を追加しました。MSX を使う場合は、MSX ランタイムと共通ツールも 0.94.0-beta に更新してください (エディタだけを更新すると、V9968 のビルドに失敗します)。"
                                 },
                        "ext.ppsspp":  {
                                           "version":  "1.20.4",
@@ -30,15 +31,15 @@
                                           "sourceUrl":  "https://github.com/danifunker/rusty-backup"
                                       },
                        "runtime.msx":  {
-                                           "version":  "0.93.7-beta",
-                                           "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-msx-v0.93.7-beta/VNStudio-runtime-msx-0.93.7-beta.zip",
-                                           "sha256":  "892cd13990a6c5ea84f404d769550bf590d41c966269ccb190db2de6602f11c2",
-                                           "size":  176757,
+                                           "version":  "0.94.0-beta",
+                                           "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-msx-v0.94.0-beta/VNStudio-runtime-msx-0.94.0-beta.zip",
+                                           "sha256":  "4e62fa5caef65c3077d3f530fa0bef93d6689c9dc11d9d2559b1dda6565ed6a6",
+                                           "size":  177545,
                                            "title":  "MSX ランタイム (V9990 / V9968) (α版)",
                                            "license":  "VNStudio EULA",
-                                           "notes":  "V9968 (現行レジスタ仕様・blueMSX+ / HRa! 実機) を α版として配布開始しました。config MSX char_sprite on で全背景・全立ち絵・選択肢画像・メニュー背景を 4MB VRAM へ常駐させ、以後の表示をほぼ一瞬にします。オートモードの Unity 準拠化・オート中メニュー・内蔵VDP の shake 修正・セーブ/ロード通知のボタン化など、V9990・内蔵VDP・DOS2 共通の演出改善も入っています。エディタ・共通ツールと合わせて 0.93.7-beta にしてください。",
+                                           "notes":  "V9968 のカートリッジ版で menu lock・config volume・cg persist (8M ROM)・config char_text size に対応しました。エディタ・共通ツールと合わせて 0.94.0-beta にしてください。",
                                            "requires":  {
-                                                            "core":  "\u003e=0.93.7-beta"
+                                                            "core":  "\u003e=0.94.0-beta"
                                                         },
                                            "dependencies":  [
                                                                 "tools.bundle"
@@ -57,25 +58,25 @@
                                                             ]
                                        },
                        "runtime.unity":  {
-                                             "version":  "0.93.6-beta",
-                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-unity-v0.93.6-beta/VNStudio-runtime-unity-0.93.6-beta-win-x64.zip",
-                                             "sha256":  "c03c735796aaa1461c4da5cd210fefa3f59e29073393f01523e5a0f1eb235699",
-                                             "size":  48274140,
+                                             "version":  "0.94.0-beta",
+                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-unity-v0.94.0-beta/VNStudio-runtime-unity-0.94.0-beta-win-x64.zip",
+                                             "sha256":  "9e0b83d44a6f1f55c81142d8452f004452c4da1e363f38d75aed34aa84787050",
+                                             "size":  48274283,
                                              "title":  "Windows (Unity) ランタイム",
                                              "license":  "VNStudio EULA",
-                                             "notes":  "debugconsole off の作品でも、エラーで自動表示されたデバッグコンソールを PF12 / ` キーで閉じられるようになりました。作品ごとのプレイヤーデータ分離・タッチ操作・セーブの安全な書き込みに対応しています。",
+                                             "notes":  "文の中に「→」や「-\u003e」を含む選択肢が表示されないことがある不具合を修正しました。更新後に、配布用ファイルを作り直してください。",
                                              "requires":  {
                                                               "core":  "\u003e=0.93.5-beta"
                                                           }
                                          },
                        "runtime.webgl":  {
-                                             "version":  "0.93.6-beta",
-                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-webgl-v0.93.6-beta/VNStudio-runtime-webgl-0.93.6-beta.zip",
-                                             "sha256":  "b9284f5e96479cb72bc7c2b62c133462028b825c19dd8dcfa2a82368d1f5f240",
-                                             "size":  42318484,
+                                             "version":  "0.94.0-beta",
+                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-webgl-v0.94.0-beta/VNStudio-runtime-webgl-0.94.0-beta.zip",
+                                             "sha256":  "48e8c9b729478076c5e34969121759e820ef80b583c4ba9fb4d0bb22401e2708",
+                                             "size":  42248378,
                                              "title":  "WebGL (ブラウザ) ランタイム (α版)",
                                              "license":  "VNStudio EULA",
-                                             "notes":  "作品をブラウザで遊べる形 (WebGL) に書き出すためのランタイムです。起動時の読み込み中の表示 (進み具合のバー・割合・経過秒数) を追加しました。作品ごとのプレイヤーデータ分離・タッチ操作に対応。動画 (webm) の背景は表示されず、セーブ・ロードはブラウザ向けの調整前です。",
+                                             "notes":  "文の中に「→」や「-\u003e」を含む選択肢が表示されないことがある不具合を修正しました。更新後に、公開物を作り直してください。動画 (webm) の背景は表示されず、セーブ・ロードはブラウザ向けの調整前です。",
                                              "requires":  {
                                                               "core":  "\u003e=0.93.5-beta"
                                                           }
@@ -109,12 +110,13 @@
                                                          }
                                         },
                        "tools.bundle":  {
-                                            "version":  "0.93.7-beta",
-                                            "url":  "https://github.com/fuujii256/VNStudio/releases/download/tools-bundle-v0.93.7-beta/VNStudio-tools-bundle-0.93.7-beta-win-x64.zip",
-                                            "sha256":  "417aff1cccc4389f16d4c07fe761adba8cc735894da9de8f9d6abe012bd543f3",
-                                            "size":  34213591,
+                                            "version":  "0.94.0-beta",
+                                            "url":  "https://github.com/fuujii256/VNStudio/releases/download/tools-bundle-v0.94.0-beta/VNStudio-tools-bundle-0.94.0-beta-win-x64.zip",
+                                            "sha256":  "952da4cf982acf9dbecb594ba7cd0c291ff1cbe1326bd496d4d3ab37d502b80d",
+                                            "size":  34214308,
                                             "title":  "VNStudio 共通ツール",
-                                            "license":  "VNStudio EULA / Node.js: MIT"
+                                            "license":  "VNStudio EULA / Node.js: MIT",
+                                            "notes":  "MSX (V9968) の新しいコマンドの変換と検証に対応しました。MSX を使う場合は、エディタと MSX ランタイムも 0.94.0-beta に更新してください。"
                                         }
                    }
 }
