@@ -1,16 +1,16 @@
 {
     "schema":  1,
     "channel":  "stable",
-    "generatedAt":  "2026-12-19T06:38:50Z",
+    "generatedAt":  "2026-12-24T13:20:18Z",
     "components":  {
                        "core":  {
-                                    "version":  "0.94.0-beta",
-                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.94.0-beta/VNStudio-core-0.94.0-beta-win-x64.zip",
-                                    "sha256":  "841880487b4a2875d5d5b7704b82db6e5aa86688599e6b7f30dbf1cee84b3e08",
-                                    "size":  80963229,
+                                    "version":  "0.95.0-beta",
+                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.95.0-beta/VNStudio-core-0.95.0-beta-win-x64.zip",
+                                    "sha256":  "ebf801efdff9b587a18cd99c20c3840648191b7d7766d925864f82e5cbe2f0ed",
+                                    "size":  80966028,
                                     "title":  "VNStudio エディタ本体",
                                     "license":  "VNStudio EULA",
-                                    "notes":  "素材集 (Plug-in) の管理と、配布前の素材検査を追加しました。MSX を使う場合は、MSX ランタイムと共通ツールも 0.94.0-beta に更新してください (エディタだけを更新すると、V9968 のビルドに失敗します)。"
+                                    "notes":  "立ち絵の演出コマンド (char_motion・char_focus・char_mark) に対応し、Resources フォルダが見つからないときの案内を追加しました。新しいコマンドを使うには、Windows (Unity) ランタイムも 0.95.0-beta に更新してください。"
                                 },
                        "ext.ppsspp":  {
                                           "version":  "1.20.4",
@@ -58,25 +58,25 @@
                                                             ]
                                        },
                        "runtime.unity":  {
-                                             "version":  "0.94.0-beta",
-                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-unity-v0.94.0-beta/VNStudio-runtime-unity-0.94.0-beta-win-x64.zip",
-                                             "sha256":  "9e0b83d44a6f1f55c81142d8452f004452c4da1e363f38d75aed34aa84787050",
-                                             "size":  48274283,
+                                             "version":  "0.95.0-beta",
+                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-unity-v0.95.0-beta/VNStudio-runtime-unity-0.95.0-beta-win-x64.zip",
+                                             "sha256":  "5bf01dcaab60e90c8b562c56996134c18819c0aabe40cd25acf06d8d9af50b92",
+                                             "size":  48278477,
                                              "title":  "Windows (Unity) ランタイム",
                                              "license":  "VNStudio EULA",
-                                             "notes":  "文の中に「→」や「-\u003e」を含む選択肢が表示されないことがある不具合を修正しました。更新後に、配布用ファイルを作り直してください。",
+                                             "notes":  "立ち絵を動かす・暗くする・感情マークを付けるコマンド (char_motion・char_focus・char_mark) を追加しました。使う場合は、更新後に配布用ファイルを作り直してください。",
                                              "requires":  {
                                                               "core":  "\u003e=0.93.5-beta"
                                                           }
                                          },
                        "runtime.webgl":  {
-                                             "version":  "0.94.0-beta",
-                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-webgl-v0.94.0-beta/VNStudio-runtime-webgl-0.94.0-beta.zip",
-                                             "sha256":  "48e8c9b729478076c5e34969121759e820ef80b583c4ba9fb4d0bb22401e2708",
-                                             "size":  42248378,
+                                             "version":  "0.95.0-beta",
+                                             "url":  "https://github.com/fuujii256/VNStudio/releases/download/runtime-webgl-v0.95.0-beta/VNStudio-runtime-webgl-0.95.0-beta.zip",
+                                             "sha256":  "1a20752e646b75d8b0e178e57e01460a1509632d75fb7cd073cbda54e939f1aa",
+                                             "size":  42249109,
                                              "title":  "WebGL (ブラウザ) ランタイム (α版)",
                                              "license":  "VNStudio EULA",
-                                             "notes":  "文の中に「→」や「-\u003e」を含む選択肢が表示されないことがある不具合を修正しました。更新後に、公開物を作り直してください。動画 (webm) の背景は表示されず、セーブ・ロードはブラウザ向けの調整前です。",
+                                             "notes":  "立ち絵を動かす・暗くする・感情マークを付けるコマンド (char_motion・char_focus・char_mark) を追加しました。使う場合は、更新後に公開物を作り直してください。動画 (webm) の背景は表示されず、セーブ・ロードはブラウザ向けの調整前です。",
                                              "requires":  {
                                                               "core":  "\u003e=0.93.5-beta"
                                                           }
