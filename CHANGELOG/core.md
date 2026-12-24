@@ -1,5 +1,18 @@
 # 変更履歴 (基本セット: エディタ + Windows ランタイム)
 
+## 0.95.0-beta (2026-12-24)
+
+- エディタ本体・Windows (Unity) ランタイム・WebGL ランタイムを **0.95.0-beta** に更新しました。MSX・共通ツール (0.94.0-beta)、XZ80 (0.93.9-beta)、X68000 (0.93.4-beta)、PSP (0.92.0-beta) は変わりません。
+- **立ち絵の演出コマンドを 3 つ追加しました (Windows (Unity)・WebGL)。** どれも次の行へすぐ進むので、台詞を表示しながら動かせます。
+    - [`char_motion`](https://fuujii256.github.io/VNStudio/reference/commands/character/#char-motion): 立ち絵を弾ませる (`bounce`)、うなずかせる (`nod`)、左右に揺らす (`shake`)
+    - [`char_focus`](https://fuujii256.github.io/VNStudio/reference/commands/character/#char-focus): 話している人物以外の立ち絵を暗くする
+    - [`char_mark`](https://fuujii256.github.io/VNStudio/reference/commands/character/#char-mark): 立ち絵に感情マークを付ける。マークの画像 (透過 PNG) は、作品の `Resources/UI/Marks/` に用意してください
+    - 使うには、エディタとランタイムの両方を 0.95.0-beta に更新し、配布用ファイルを作り直してください。古いランタイムでは読み飛ばされます。
+    - PSP・X68000・MSX・XZ80 では、警告を出して読み飛ばします。
+- エディタ: 指定した `Resources` フォルダが見つからないとき (外付けドライブを外した、フォルダを移動した場合など) に、起動時の案内から選び直せるようにしました。
+- エディタ: 途中の行からプレビューしたとき、それより前の `move` で動かした立ち絵が、移動前の位置に表示されていたのを直しました。直すにはランタイムの更新が必要です。
+- エディタ: 確認画面のボタンが「はい(_Y)」のように、余分な記号付きで表示されていたのを直しました。
+
 ## 0.94.0-beta (2026-12-19)
 
 - エディタ本体・Windows (Unity) ランタイム・WebGL ランタイム・MSX ランタイム・共通ツールを **0.94.0-beta** に更新しました。XZ80 (0.93.9-beta)・X68000 (0.93.4-beta)・PSP (0.92.0-beta) のランタイムは変わりません。

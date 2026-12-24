@@ -2,7 +2,7 @@
 
 # コマンドリファレンス
 
-VNStudio 0.94.0-beta のスクリプトコマンドの一覧です。書き方の基本は [スクリプトの基本構文](syntax.md)、ランタイムごとの対応状況は [ランタイム対応表](runtime-support.md) を参照してください。
+VNStudio 0.95.0-beta のスクリプトコマンドの一覧です。書き方の基本は [スクリプトの基本構文](syntax.md)、ランタイムごとの対応状況は [ランタイム対応表](runtime-support.md) を参照してください。
 
 ## [テキスト・待機](commands/text.md)
 
@@ -29,6 +29,9 @@ VNStudio 0.94.0-beta のスクリプトコマンドの一覧です。書き方�
 | [`show <キャラID> <差分...> [x] [y] [scale]`](commands/character.md#show) | キャラクターを表示、または表情差分を変更します。 |
 | [`hide <キャラID>`](commands/character.md#hide) | キャラクター、または ui_anim の表示を消します。 |
 | [`move <キャラID> <x> <y> <秒数> [ease]`](commands/character.md#move) | キャラクターを指定位置へ移動します。 |
+| [`char_motion <ID> <bounce|nod|shake> [秒数] [強さ]`](commands/character.md#char-motion) | 立ち絵を弾ませる、うなずかせる、または左右に揺らします。 |
+| [`char_focus on <ID> [秒数]`](commands/character.md#char-focus) | 話者を指定し、聞き手の明るさを 72% に下げます。 |
+| [`char_mark <ID> <画像名> [dx dy [フェードアウト秒数]]`](commands/character.md#char-mark) | 立ち絵の動きに合わせてマークを一つ表示します。 |
 
 ## [画面演出](commands/effect.md)
 

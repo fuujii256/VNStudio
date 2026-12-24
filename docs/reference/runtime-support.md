@@ -2,7 +2,7 @@
 
 # ランタイム対応表
 
-VNStudio 0.94.0-beta 時点の、ランタイムごとのコマンド対応状況です。△ の内容は、各コマンドのページの「対応ランタイム」欄に書いてあります。
+VNStudio 0.95.0-beta 時点の、ランタイムごとのコマンド対応状況です。△ の内容は、各コマンドのページの「対応ランタイム」欄に書いてあります。
 
 !!! warning "Windows (Unity) 以外のランタイムは α 版です"
     XZ80・MSX・PSP・X68000 のランタイムは α 版で、一部の機能が未実装です (下の表の × と —)。今後のバージョンで順次対応します。
@@ -37,6 +37,9 @@ VNStudio 0.94.0-beta 時点の、ランタイムごとのコマンド対応状�
 | [show](commands/character.md#show) | ○ | ○ | ○ | ○ | △ |
 | [hide](commands/character.md#hide) | ○ | ○ | ○ | ○ | ○ |
 | [move](commands/character.md#move) | ○ | ○ | △ | ○ | ○ |
+| [char_motion](commands/character.md#char-motion) | ○ | × | × | × | × |
+| [char_focus](commands/character.md#char-focus) | ○ | × | × | × | × |
+| [char_mark](commands/character.md#char-mark) | ○ | × | × | × | × |
 
 ## 画面演出
 
