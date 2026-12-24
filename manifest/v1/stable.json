@@ -1,7 +1,7 @@
 {
     "schema":  1,
     "channel":  "stable",
-    "generatedAt":  "2026-12-24T13:20:18Z",
+    "generatedAt":  "2026-12-24T13:27:31Z",
     "components":  {
                        "core":  {
                                     "version":  "0.95.0-beta",
@@ -10,7 +10,7 @@
                                     "size":  80966028,
                                     "title":  "VNStudio エディタ本体",
                                     "license":  "VNStudio EULA",
-                                    "notes":  "立ち絵の演出コマンド (char_motion・char_focus・char_mark) に対応し、Resources フォルダが見つからないときの案内を追加しました。新しいコマンドを使うには、Windows (Unity) ランタイムも 0.95.0-beta に更新してください。"
+                                    "notes":  "立ち絵の演出コマンド (char_motion・char_focus・char_mark) に対応し、Resources フォルダが見つからないときの案内を追加しました。新しいコマンドを使うには、Windows (Unity) ランタイムも 0.95.0-beta に更新してください。MSX を使う場合は、MSX ランタイムと共通ツールも 0.94.0-beta に更新してください (エディタだけを更新すると、V9968 のビルドに失敗します)。"
                                 },
                        "ext.ppsspp":  {
                                           "version":  "1.20.4",
