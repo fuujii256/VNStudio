@@ -1,16 +1,16 @@
 {
     "schema":  1,
     "channel":  "stable",
-    "generatedAt":  "2026-12-24T13:27:31Z",
+    "generatedAt":  "2026-12-26T04:42:19Z",
     "components":  {
                        "core":  {
-                                    "version":  "0.95.0-beta",
-                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.95.0-beta/VNStudio-core-0.95.0-beta-win-x64.zip",
-                                    "sha256":  "ebf801efdff9b587a18cd99c20c3840648191b7d7766d925864f82e5cbe2f0ed",
-                                    "size":  80966028,
+                                    "version":  "0.95.1-beta",
+                                    "url":  "https://github.com/fuujii256/VNStudio/releases/download/core-v0.95.1-beta/VNStudio-core-0.95.1-beta-win-x64.zip",
+                                    "sha256":  "94e1e9b2e8bca9f7426bbe8424270ec93f42fb08741772f4f23a8e55b944822b",
+                                    "size":  80966060,
                                     "title":  "VNStudio エディタ本体",
                                     "license":  "VNStudio EULA",
-                                    "notes":  "立ち絵の演出コマンド (char_motion・char_focus・char_mark) に対応し、Resources フォルダが見つからないときの案内を追加しました。新しいコマンドを使うには、Windows (Unity) ランタイムも 0.95.0-beta に更新してください。MSX を使う場合は、MSX ランタイムと共通ツールも 0.94.0-beta に更新してください (エディタだけを更新すると、V9968 のビルドに失敗します)。"
+                                    "notes":  "Windows (Unity) を選んでいても素材集に「有効（動作未検証）」と表示されていたのと、配布用ファイルを作る前の検査で char_mark の画像がないことを見つけられなかったのを直しました。立ち絵の演出コマンド (char_motion・char_focus・char_mark) を使うには、Windows (Unity) ランタイムも 0.95.0-beta に更新してください。MSX を使う場合は、MSX ランタイムと共通ツールも 0.94.0-beta に更新してください (エディタだけを更新すると、V9968 のビルドに失敗します)。"
                                 },
                        "ext.ppsspp":  {
                                           "version":  "1.20.4",
