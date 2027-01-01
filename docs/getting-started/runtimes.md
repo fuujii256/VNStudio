@@ -2,15 +2,15 @@
 
 基本セットに入っているのは Windows (Unity) ランタイムだけです。PSP・X68000・MSX・WebGL・XZ80 のランタイムは、エディタで **初めて選んだときに自動でダウンロード** します (0.91.0-beta 以降。WebGL は 0.93.1-beta 以降、XZ80 は 0.93.9-beta 以降)。
 
-!!! warning "Windows (Unity) 以外のランタイムは α 版です"
-    PSP・X68000・MSX・XZ80・WebGL のランタイムは **α 版** で、一部の機能が未実装です。未実装のコマンドは書き出すときに読み飛ばされるので、スクリプトはそのまま進行します。
+!!! warning "MSX は β 版です"
+    MSX は β 版、PSP・X68000・WebGL・XZ80 は α 版です。使える機能は機種によって異なります。書き出し時の警告を確認し、作品を最後まで通して確認してください。
     作品として完成させる場合は、Windows (Unity) ランタイムをお使いください。対応状況は [ランタイム対応表](../reference/runtime-support.md) を参照してください。
 
 | ランタイム | 状態 | 利用者が用意するもの |
 |---|---|---|
 | PSP | α 版 | なし (エミュレータ PPSSPP も自動でダウンロードします) |
 | X68000 | α 版 | RetroArch と PX68k コア、X68000 の IPL/CG ROM、Human68k 3.02 のシステムディスク (無償公開物。起動 HDF はエディタが作ります) |
-| MSX (V9990 / V9968) | α 版 | V9968 は blueMSX+ (システム ROM 不要)。V9990・内蔵 VDP・DOS2/SD は openMSX と MSX turboR (Panasonic FS-A1GT) のシステム ROM |
+| MSX | β 版 | blueMSX+ (システム ROM 不要) |
 | WebGL (ブラウザ) | α 版 | なし (Unity は不要です。公開先のアカウントは必要です) |
 | XZ80 | α 版 | なし (エミュレータ xz80core も一緒にダウンロードします) |
 
@@ -70,21 +70,42 @@ X68000 を初めて選んだとき、見つからなかった項目を指定す�
 !!! warning "ROM と HDF について"
     X68000 の ROM と Human68k は VNStudio には含まれていません。ROM はご自身で権利をお持ちのものを使ってください。
 
-## MSX (V9990 / V9968)
+## MSX { #msx }
 
-!!! note "MSX ランタイムの主な未実装機能 (α 版)"
-    背景レイヤー `bg2` / `bg3`、録音した BGM (`bgm`)、小数・文字列の変数。`call savemode` / `call loadmode` は非対応です。
+!!! warning "動作確認は blueMSX+ だけです"
+    MSX 向けの作品は、エミュレータ **blueMSX+ v3.2.0** でだけ動作を確認しています。**実機 (V9990・V9968 のカートリッジ、MSX 本体、SD カード) での動作は未確認です。** 配布するときは、その旨を作品の説明に書き添えてください。
 
-MSX の映像方式は、エディタの MSX 設定で **V9990 (GFX9000)** / **V9968** / **内蔵 VDP (V9938/V9958)** から選べます。プレビューのエミュレータは **blueMSX+ (既定)** と **openMSX** から選べ、blueMSX+ が見つからないときは openMSX へ自動で切り替わります。準備ができていないときは、MSX を選んだときに案内が表示されます。
+!!! note "MSX ランタイムの主な制限 (β 版)"
+    - **立ち絵は、同時に 1 人しか表示できません。** 別のキャラクターを `show` すると、前のキャラクターは自動で消えます (0.96.0-beta 以降は、書き出し時に警告が出ます)。2 人が会話する場面では、話すキャラクターを `show` で切り替えてください。1 人目をもう一度出すには `show` し直します。
+    - 背景レイヤー `bg2` / `bg3`、録音した BGM (`bgm`)、小数・文字列の変数、`global` は非対応です。`call savemode` / `call loadmode` を使う場合は、台本に対応する `savemode_start` / `loadmode_start` ラベルが必要です。
+    - MSX1 単独 (内蔵 VDP) では、BGM (`fm`)、セーブ・ロード、CG 一覧、システムメニュー、会話枠の画像も使えません。`bg1` は背景に重ならず、背景を置き換えます。
+    - 内蔵 VDP では、本編の選択肢に画像を表示しません (文字だけを表示します)。
 
-### blueMSX+ (V9968 の既定)
+!!! warning "エディタ・MSX ランタイム・共通ツールをそろえて更新してください"
+    3 点を **0.96.0-beta** に更新し、プレビューと配布用ファイルを作り直してください。V9968 の DOS2/SD 版では、同じ書き出しで作った `VN.COM` と `VNDATA.BIN` を一緒に入れ替えます。
 
-V9968 は blueMSX+ で起動します (C-BIOS 同梱のため、システム ROM は不要です)。
+整数の計算は符号付き 16 ビットの加減算に対応します。乗除算や 9 項目以上の選択肢がある場合は書き出しが止まります。エラーにある台本名と行番号を確認してください。
+
+### 選べる組み合わせ
+
+エディタで MSX を選ぶと、右側の「Controls」に機種・映像方式・パッケージ形式 (「MSX package」) が表示されます (内蔵 VDP の全機種と V9968 の DOS2/SD は 0.96.0-beta 以降)。
+
+| 映像方式 | 機種 | 8M ROM (ASCII16-X) | 4M ROM (ASCII16・セーブなし) | DOS2/SD (Nextor) |
+|---|---|---|---|---|
+| V9990 (GFX9000) | MSX1 / MSX2 / turboR | ○ | ○ | ○ |
+| V9968 | MSX1 / MSX2 / turboR | ○ | ○ | ○ |
+| 内蔵 VDP | MSX1 / MSX2 / turboR | ○ | ○ | × |
+
+プレビューのエミュレータは **blueMSX+ (既定)** と **openMSX** から選べ、blueMSX+ が見つからないときは openMSX へ自動で切り替わります。準備ができていないときは、MSX を選んだときに案内が表示されます。
+
+### blueMSX+ (既定)
+
+すべての組み合わせを blueMSX+ で起動します (C-BIOS 同梱のため、システム ROM は不要です)。
 
 !!! warning "blueMSX+ の版に注意"
-    V9968 は、動作確認済みの **blueMSX+ v3.2.0-alpha**(commit `62368a3`、zip 名 `blueMSX+-v3.1.1-develop-62368a3-x64.zip`、ファイルのプロパティの「製品バージョン」は `3.1.1`)をお使いください。**別の版(`v3.2.0-pre-alpha` など)では、V9968 の背景などの描画が崩れることがあります。** releases ページには複数の版が並ぶので、下記のタグのものを選んでください。
+    動作を確認した正式版 **blueMSX+ v3.2.0** をお使いください。それより前の版では、V9968 の背景などの描画が崩れることがあります。
 
-1. [blueMSX+ v3.2.0-alpha (Hesoten 版)](https://github.com/Hesoten/blueMSX-plus/releases/tag/v3.2.0-alpha) の **x64 版** zip (`blueMSX+-v3.1.1-develop-62368a3-x64.zip`) をダウンロードします。
+1. [blueMSX+ v3.2.0 (Hesoten 版)](https://github.com/Hesoten/blueMSX-plus/releases/tag/v3.2.0) の **x64 版** zip (`blueMSX+-v3.2.0-x64.zip`) をダウンロードします。
 2. 次のどれかに `blueMSX+.exe` が来るように展開します。
     - `%LOCALAPPDATA%\VNStudio\Tools\blueMSXplus\blueMSX+.exe`
     - `C:\Program Files\blueMSX+\blueMSX+.exe`
@@ -93,9 +114,11 @@ V9968 は blueMSX+ で起動します (C-BIOS 同梱のため、システム ROM
 
 blueMSX+ は VNStudio には同梱していません (GPLv2)。入手先リンクから利用者ご自身で配置してください。
 
-### openMSX (V9990・内蔵 VDP・DOS2/SD)
+DOS2/SD のプレビューでは、最初の 1 回だけ、[Nextor](https://github.com/Konamiman/Nextor) (MIT ライセンス) の公式配布ページから起動に必要な 2 ファイルを自動でダウンロードします。MSX1 向けの DOS2/SD は、blueMSX+ の MSX1 (C-BIOS) にメモリーマッパーがないため、MSX2 で起動します。
 
-V9990・内蔵 VDP の起動と、DOS2/SD (Nextor) プレビューには openMSX を使います。GFX9000 (V9990) を載せた MSX turboR (Panasonic FS-A1GT) として起動します。
+### openMSX (任意)
+
+blueMSX+ の代わりに openMSX も使えます。turboR を選んだときは、MSX turboR (Panasonic FS-A1GT) として起動するので、システム ROM が必要です。
 
 1. [openMSX](https://openmsx.org/) の Windows 版をインストールします。次のどれかの場所にあれば自動で見つけます。
     - `C:\Program Files\openMSX\openmsx.exe` (インストーラーの既定の場所)
@@ -104,22 +127,22 @@ V9990・内蔵 VDP の起動と、DOS2/SD (Nextor) プレビューには openMSX
 2. Panasonic FS-A1GT のシステム ROM `fs-a1gt_firmware.rom` と `fs-a1gt_kanjifont.rom` を、openMSX の `share\systemroms` フォルダ、または `ドキュメント\openMSX\share\systemroms` に置きます。
     - openMSX は ROM をファイル名ではなく中身で見分けます。VNStudio も同じ方法で確認し、足りないときは MSX を選んだときに不足しているファイル名を表示します。
 
-### V9968 (α版)
+### V9968 (β版)
 
 V9968 は、HRa! 氏の V9968 カートリッジ (VRAM 4MB) と blueMSX+ 向けの、現行レジスタ仕様で配布します。
 
 - `config MSX char_sprite on` を書いた行で、作品の全背景・全立ち絵・選択肢画像・メニュー背景を 4MB VRAM へまとめて転送します。以後の `bg` / `show` はほぼ一瞬で切り替わります。転送中は次の行へ進まないので、前の行にローディング用の画像を表示しておきます (BGM は鳴り続けます)。詳しくは [`config MSX char_sprite`](../reference/commands/config.md#config-msx-char-sprite) を参照してください。
 - この機能には MSX ランタイム **0.93.7-beta**・共通ツール **0.93.7-beta** と、**エディタ 0.93.8-beta 以降**が必要です（エディタで V9968 を選べるのは 0.93.8-beta 以降です）。
-- 0.94.0-beta から、`menu lock`・`config volume`・`cg persist`・`config char_text size` も使えます。`cg persist` は、セーブに対応した 8M ROM (ASCII16-X) だけで使えます。
+- `menu lock`・`config volume`・`cg persist`・`config char_text size` を使えます。`cg persist` は 8M ROM (ASCII16-X) と DOS2/SD 版で保存できます。
 
-    !!! warning "0.94.0-beta のエディタで V9968 を使うとき"
-        MSX ランタイムと共通ツールも **0.94.0-beta** に更新してください。共通ツールが古いままだと、V9968 のビルドに失敗します。エディタの「コンポーネント」から更新できます。
+    !!! warning "セーブ直後のソフトリセットについて"
+        blueMSX+ の V9968 版 ROM では、セーブ直後のソフトリセットで長く画面が消えることがあります。再起動が必要な場合は保存完了を確認し、エミュレータを終了して起動し直してください。
 
-- 既知の制限 (α版):
+- V9968 の制限
     - 起動には **blueMSX+** が必要です (旧 openMSX-V9968 フォークでは現行レジスタ仕様が動きません)。
-    - 実機 V9968 の R#18 (SET ADJUST) による画面シェイクは未検証です (blueMSX+ では動作確認済み)。
+    - 実機の V9968 では動作を確認していません。
     - V9968 の配布 ROM は暗号化されません (V9990 のみ暗号化します)。
-    - DOS2/SD (Nextor) は V9968 では選べません (V9990 専用です)。
+    - DOS2/SD 版では、4MB VRAM へのまとめ転送を行いません。素材はそのつど読み込みます。
 
 !!! note "MSX で使える機能"
     - `bg1` / `bgp1` で、背景に透過画像を重ねられます (透明／不透明の2段階)。エディタを **0.92.25-beta**、MSXランタイムを **0.92.25-beta** に更新し、プレビュー・配布用ROMを作り直してください。`clearbg1` または画像名のない `bgp1` で消せます。
@@ -129,9 +152,9 @@ V9968 は、HRa! 氏の V9968 カートリッジ (VRAM 4MB) と blueMSX+ 向け�
     - この更新には MSXランタイム **0.92.25-beta** と共通ツール **0.92.25-beta** が必要です。エディタは **0.92.25-beta** 以降に更新し、配布用ファイルを作り直してください。
     - `fade in` などで、背景や立ち絵が一瞬現れてからフェードが始まるちらつきを解消しました。V9990 ではフェードによる明暗演出は行わず、指定した時間だけ待って、背景などの切り替えは即座に反映されます。
     - `clear` が立ち絵も消すようになり、イベントCGなどで前の立ち絵が残る問題を修正しました。
-    - 4M ROM (標準ASCII16・セーブなし)、8M ROM (ASCII16-X)、DOS2/SD (Nextor・最大64MiB) のパッケージ形式を選べます。MSXを選ぶと右側の「Controls」に表示される「MSX package」で選択します。DOS2/SDはV9990専用です。
-    - turboR向けVOICEの先読みと、DOS2/SDプレビューのopenMSX起動に対応しています。
-    - 映像方式は V9990 (GFX9000)・V9968・内蔵 VDP (V9938/V9958) に対応しています。エディタの MSX の映像設定で選びます。
+    - 4M ROM (標準ASCII16・セーブなし)、8M ROM (ASCII16-X)、DOS2/SD (Nextor・最大64MiB) のパッケージ形式を選べます。MSXを選ぶと右側の「Controls」に表示される「MSX package」で選択します。DOS2/SDはV9990とV9968で選べます (V9968は0.96.0-beta以降)。
+    - turboR向けVOICEの先読みに対応しています。
+    - 映像方式は V9990 (GFX9000)・V9968・内蔵 VDP (TMS9918A/V9938/V9958) に対応しています。エディタの MSX の映像設定で選びます。
     - MSX では、録音した BGM (`bgm`) は再生できず、読み飛ばされます。MSX で曲を鳴らすには [`fm`](../reference/commands/audio.md#fm-play) コマンドで MML を再生してください。
     - 台詞の中の `\n` は改行になります (エディタ 0.93.9-beta 以降)。
     - 各コマンドの対応状況は [ランタイム対応表](../reference/runtime-support.md) を参照してください。

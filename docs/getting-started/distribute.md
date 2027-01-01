@@ -13,8 +13,8 @@ VNStudio で作った作品は、商用・非商用を問わず、無料で配�
 - 作成には数十秒かかることがあります。進み具合はエディタ下のログに表示されます。
 - エディタ 0.94.0-beta 以降では、作成の前に素材を検査します。見つからない素材や、推奨と違う形式の画像・音声があると「配布前の確認」に一覧が出ます。問題がなければ「配布を続行」を押してください。[素材集](plugins.md) を使っている作品では、素材の不足など一部の問題があると配布を中止します。
 
-!!! warning "Windows (Unity) 以外のランタイムは α 版です"
-    PSP・X68000・MSX・WebGL・XZ80 のランタイムは α 版で、一部の機能が未実装です。未実装のコマンドは読み飛ばされます。配布する前に、各ランタイムで最後まで遊べることを確認してください。対応状況は [ランタイム対応表](../reference/runtime-support.md) を参照してください。
+!!! warning "MSX は β 版です"
+    MSX は β 版、PSP・X68000・WebGL・XZ80 は α 版です。使える機能は機種によって異なります。書き出し時の警告を確認し、作品を最後まで通して確認してください。 対応状況は [ランタイム対応表](../reference/runtime-support.md) を参照してください。
 
 ## ランタイムごとの配り方
 
@@ -67,18 +67,18 @@ Scripts/test.scn
 - `VNStudio` フォルダを、メモリースティックの `PSP\GAME\` にコピーすると遊べます。フォルダ名は変えてもかまいません。
 - PSP の実機で動かすには、自作ソフト (homebrew) を起動できる環境が必要です。エミュレータ PPSSPP でも遊べます。
 
-### MSX (V9990) (α 版)
+### MSX (β 版)
 
 | 項目 | 内容 |
 |---|---|
 | できるもの | エディタで選択したMSXパッケージ (4M ROM、8M ROM、または DOS2/SD) |
-| 置き場所 | `%LOCALAPPDATA%\VNStudio\work\msx\out\editor-preview\current-turbor-v9990-<形式>` (`rom4m`・`rom8m`・`dos2`) |
+| 置き場所 | `%LOCALAPPDATA%\VNStudio\work\msx\out\editor-preview\current-<機種>-<映像方式>-<形式>` (形式は `rom4m`・`rom8m`・`dos2`。例: `current-turbor-v9990-rom8m`) |
 
 - パッケージ形式は、MSXを選んだときに右側の「Controls」に表示される「MSX package」で選びます。
 - ROM形式では、生成されたROMファイルを配布してください。4M ROMは標準 `ASCII16` (セーブなし)、8M ROMは `ASCII16-X` です。
-- DOS2/SD形式では、出力先の `sd-card` フォルダにできる `VN.COM`・`VNDATA.BIN`・`README.txt` を、Nextor (MSX-DOS 2) で起動するSDカードにコピーして配布します。最大64MiBで、V9990専用です。
-- openMSX では、GFX9000 (V9990) を付けた MSX turboR (Panasonic FS-A1GT) としてプレビューできます。
-- 実機での動作は確認中です。
+- DOS2/SD形式では、出力先の `sd-card` フォルダにできる `VN.COM`・`VNDATA.BIN`・`README.txt` を、Nextor (MSX-DOS 2) で起動するSDカードにコピーして配布します。最大64MiBで、V9990とV9968で選べます (V9968は0.96.0-beta以降)。作り直したときは、`VN.COM` と `VNDATA.BIN` を必ず両方とも入れ替えてください。
+- **動作確認は blueMSX+ v3.2.0 でだけ行っています。実機での動作は未確認です。** 配布するときは、その旨を作品の説明に書き添えてください。
+- 立ち絵は同時に 1 人しか表示できません。詳しくは [MSX の制限](runtimes.md#msx) を参照してください。
 
 ### X68000 (α 版)
 
@@ -150,7 +150,7 @@ GitHub Pages を選ぶと、公開先リポジトリの URL を入れて **「Gi
 | Windows (Unity) | 素材とスクリプトすべて (`game.pak`) | AES-256 |
 | PSP (α 版) | 素材とスクリプト (`vn_assets.xdsk`・`SCRIPT.VNB`) | 簡易暗号 (XOR) |
 | X68000 (α 版) | 素材とスクリプト (実行ファイル以外のデータ) | 簡易暗号 (XOR) |
-| MSX (α 版) | スクリプトのみ (素材は読み込みの速さを優先して暗号化しません) | 簡易暗号 (XOR) |
+| MSX (β 版) | スクリプトのみ (素材は読み込みの速さを優先して暗号化しません) | 簡易暗号 (XOR) |
 | WebGL (α 版) | 画像とスクリプト (`game.pak`)。音声は暗号化しません | AES-256 (**全作品共通の鍵**) |
 | XZ80 (α 版) | **暗号化しません** (`game.rom`・`game.xdsk` に素材とスクリプトが変換された形でそのまま入ります) | — |
 

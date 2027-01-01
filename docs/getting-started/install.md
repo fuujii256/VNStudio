@@ -1,7 +1,7 @@
 # インストール
 
 !!! info "最新版"
-    最新版は [VNStudio 0.95.1-beta](https://github.com/fuujii256/VNStudio/releases/tag/v0.95.1-beta) です (ベータ版)。
+    最新版は [VNStudio 0.96.0-beta](https://github.com/fuujii256/VNStudio/releases/tag/v0.96.0-beta) です (ベータ版)。
 
 ## 動作環境
 
@@ -9,7 +9,7 @@
 
 ## インストールの手順
 
-1. [Releases](https://github.com/fuujii256/VNStudio/releases) から基本セット `VNStudio_<バージョン>.zip` をダウンロードします (例: `VNStudio_0.95.1-beta.zip`)。
+1. [Releases](https://github.com/fuujii256/VNStudio/releases) から基本セット `VNStudio_<バージョン>.zip` をダウンロードします (例: `VNStudio_0.96.0-beta.zip`)。
 2. **展開する前に**、zip を右クリック →「プロパティ」→「セキュリティ: 許可する」にチェック →「OK」を押します。詳しくは [SmartScreen の警告が出たとき](smartscreen.md) を参照してください。
 3. 好きな場所に展開します。
 4. 展開したフォルダの `VNStudio.exe` (または `START_VNStudio.bat`) をダブルクリックすると、エディタが起動します。
@@ -17,7 +17,7 @@
 基本セットには、エディタ、Windows (Unity) ランタイム、サンプルプロジェクト (`Resources`)、オフライン版ドキュメント (`Docs`) が入っています。エディタは .NET を同梱しているので、別途インストールする必要はありません。
 
 !!! note "ほかのランタイムについて"
-    PSP・X68000・MSX (V9990 / V9968)・XZ80 のランタイムは **α 版** (一部の機能が未実装) で、エディタで初めて選んだときに自動でダウンロードします。準備の手順は [ほかのランタイムを使う](runtimes.md) を参照してください。XZ80 ランタイムを使うには、エディタを 0.93.9-beta 以降に更新してください。
+    MSX は **β 版**、PSP・X68000・XZ80 は **α 版** です。各ランタイムはエディタで初めて選んだときに自動でダウンロードします。準備の手順は [ほかのランタイムを使う](runtimes.md) を参照してください。XZ80 ランタイムを使うには、エディタを 0.93.9-beta 以降に更新してください。
 
 ## 更新
 
